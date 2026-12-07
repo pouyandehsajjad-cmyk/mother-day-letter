@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مادر عزیزم ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: radial-gradient(ellipse at top, #741348, #21051f 65%, #080313);
+    color: white;
+    font-family: Vazirmatn, sans-serif;
+    text-align: center;
+}
+
+#universe {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 10px white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.6); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    padding: 35px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+h1 {
+    color: #ffe2a8;
+    font-size: clamp(27px, 6vw, 43px);
+    text-shadow: 0 0 25px #ffbd52;
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    to { text-shadow: 0 0 40px #ffdb91; }
+}
+
+.intro {
+    color: #ffd5e8;
+    line-height: 2.2;
+}
+
+.rose {
+    font-size: 65px;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px #ff85aa);
+}
+
+@keyframes float {
+    50% { transform: translateY(-13px) rotate(8deg); }
+}
+
+/* سه بعدی */
+
+.scene {
+    width: 270px;
+    height: 230px;
+    perspective: 1000px;
+    margin: 35px auto 10px;
+    cursor: pointer;
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 165px;
+    top: 35px;
+    transform-style: preserve-3d;
+    transition: transform 1s;
+}
+
+.back {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,#a91e4f,#5b092c);
+    border: 2px solid #e8bb70;
+    border-radius: 8px;
+    box-shadow: 0 0 40px #ffb84e66;
+}
+
+.paper {
+    position: absolute;
+    width: 90%;
+    height: 190px;
+    left: 5%;
+    bottom: 5px;
+    border-radius: 8px;
+    background: linear-gradient(145deg,#fff4df,#f6d5aa);
+    color: #651638;
+    padding: 18px 12px;
+    opacity: 0;
+    transform: translateY(0) scale(.8);
+    transition: transform 1.3s ease, opacity .5s;
+    z-index: 2;
+}
+
+.paper h2 { color: #a32150; }
+
+.front {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg,#d94c79,#8c153d);
+    clip-path: polygon(0 0,50% 60%,100% 0,100% 100%,0 100%);
+    border-radius: 8px;
+    z-index: 4;
+}
+
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg,#ffcf82,#b97830);
+    clip-path: polygon(0 0,100% 0,50% 65%);
+    transform-origin: top;
+    transition: transform 1s;
+    z-index: 5;
+}
+
+.seal {
+    position: absolute;
+    z-index: 6;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 40px;
+    transition: opacity .4s;
+}
+
+.scene.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.scene.open .seal { opacity: 0; }
+
+.scene.open .paper {
+    opacity: 1;
+    transform: translateY(-145px) scale(1.05);
+    transition-delay: .6s;
+}
+
+.scene.open .envelope {
+    transform: translateY(65px);
+}
+
+.hint {
+    color: #ffdaea;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .4; }
+}
+
+/* نامه */
+
+#letter {
+    display: none;
+    width: min(570px,94vw);
+    padding: 28px 22px;
+    margin: 25px auto;
+    border: 1px solid #f4cb85;
+    border-radius: 25px;
+    background: linear-gradient(145deg,rgba(255,215,180,.17),rgba(128,18,72,.25));
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 45px #ffb64f44;
+    animation: emerge 1.5s ease;
+}
+
+@keyframes emerge {
+    from { opacity: 0; transform: translateY(50px) scale(.8); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+#letter h2 {
+    color: #ffdb9d;
+    font-size: 25px;
+}
+
+#letter p {
+    line-height: 2.4;
+    font-size: 16px;
+    color: #ffe7f0;
+}
+
+button {
+    border: 1px solid #ffe0a6;
+    border-radius: 35px;
+    background: linear-gradient(135deg,#ffdc9b,#e89b54);
+    color: #681332;
+    padding: 13px 24px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    margin: 12px;
+}
+
+.particle {
+    position: fixed;
+    bottom: -40px;
+    z-index: 10;
+    pointer-events: none;
+    animation: rise linear forwards;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+footer {
+    color: #ffd4e6;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+@media(max-width:400px) {
+    .scene { transform: scale(.9); }
+    #letter p { font-size: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="universe"></div>
+
+<div class="container">
+
+<h1>🌹 مادر عزیزم 🌹</h1>
+
+<p class="intro">
+یک هدیه کوچک برای کسی که تمام دنیای من است...
+<br>
+این نامه فقط برای توست ❤️
+</p>
+
+<div class="rose">🌹</div>
+
+<div class="scene" id="scene" onclick="openEnvelope()">
+    <div class="envelope">
+
+        <div class="back"></div>
+
+        <div class="paper">
+            <h2>مادر عزیزم ❤️</h2>
+            <p>یک دنیا عشق در این نامه برای توست...</p>
+        </div>
+
+        <div class="flap"></div>
+        <div class="front"></div>
+        <div class="seal">❤️</div>
+
+    </div>
+</div>
+
+<p class="hint" id="hint">
+✨ برای باز کردن نامه روی پاکت کلیک کن ✨
+</p>
+
+<section id="letter">
+
+<div class="rose">💐</div>
+
+<h2>مادر عزیزم ❤️</h2>
+
+<p>
+مامان جان...
+
+<br><br>
+
+شاید هیچ کلمه‌ای در دنیا نتونه
+تمام عشق و احساسی که به تو دارم رو بیان کنه.
+
+<br><br>
+
+تو همون نوری هستی که روزهای تاریکم رو روشن می‌کنه،
+همون قلب مهربونی که همیشه پناه منه.
+
+<br><br>
+
+ممنونم برای تمام زحمت‌هات،
+برای تمام مهربونی‌هات و برای اینکه همیشه کنارمی.
+
+<br><br>
+
+آرزو می‌کنم تمام روزهای زندگیت
+پر از شادی، سلامتی، آرامش و لبخند باشه.
+
+<br><br>
+
+اگر قرار بود هزار بار دیگه به دنیا بیام،
+باز هم آرزو می‌کردم تو مادرم باشی.
+
+</p>
+
+<h2>❤️ روزت مبارک، قشنگ‌ترین فرشته دنیا ❤️</h2>
+
+<div class="rose">🌹🌹🌹</div>
+
+<button onclick="celebrate()">
+❤️ یک عالمه عشق برای مامان
+</button>
+
+<footer>
+با تمام عشق دنیا، از طرف فرزندت ❤️
+</footer>
+
+</section>
+
+</div>
+
+<script>
+
+const universe = document.getElementById("universe");
+
+for(let i=0; i<130; i++) {
+    let star = document.createElement("div");
+    star.className = "star";
+    star.style.left = Math.random()*100+"%";
+    star.style.top = Math.random()*100+"%";
+    star.style.width = (1+Math.random()*3)+"px";
+    star.style.height = star.style.width;
+    star.style.animationDelay = Math.random()*3+"s";
+    universe.appendChild(star);
+}
+
+let opened = false;
+
+function openEnvelope() {
+    if(opened) return;
+    opened = true;
+
+    document.getElementById("scene").classList.add("open");
+    document.getElementById("hint").style.display = "none";
+
+    celebrate();
+
+    setTimeout(() => {
+        const letter = document.getElementById("letter");
+        letter.style.display = "block";
+
+        letter.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    },1900);
+}
+
+function celebrate() {
+    const symbols = ["❤️","💗","🌹","✨","💖","🌸","💛"];
+
+    for(let i=0; i<65; i++) {
+        let particle = document.createElement("div");
+        particle.className = "particle";
+
+        particle.innerHTML =
+            symbols[Math.floor(Math.random()*symbols.length)];
+
+        particle.style.left = Math.random()*100+"vw";
+        particle.style.fontSize = (17+Math.random()*27)+"px";
+        particle.style.animationDuration = (3+Math.random()*5)+"s";
+
+        document.body.appendChild(particle);
+
+        setTimeout(() => particle.remove(),8500);
+    }
+}
+
+</script>
+
+</body>
+</html>
